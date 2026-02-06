@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Sinh Viên</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1> Hệ Thống Quản Lý Sinh Viên</h1>
+            <p>Nhập, hiển thị và cập nhật thông tin sinh viên</p>
+        </div>
+
+        <div class="content">
+            <div class="stats">
+                <div class="stat-card">
+                    <h3 id="totalStudents">0</h3>
+                    <p>Tổng Sinh Viên</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="avgGPA">0.00</h3>
+                    <p>GPA Trung Bình</p>
+                </div>
+            </div>
+
+            <div class="form-section">
+                <h2 id="formTitle">Thêm Sinh Viên Mới</h2>
+                <form id="studentForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="maSV">Mã Sinh Viên *</label>
+                            <input type="text" id="maSV" placeholder="VD: B23DCCN001" required>
+                            <span class="error-message" id="maSVError">Mã sinh viên không được để trống</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="hoTen">Họ và Tên *</label>
+                            <input type="text" id="hoTen" placeholder="VD: Nguyễn Văn A" required>
+                            <span class="error-message" id="hoTenError">Họ tên không được để trống</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="ngaySinh">Ngày Sinh *</label>
+                            <input type="date" id="ngaySinh" required>
+                            <span class="error-message" id="ngaySinhError">Ngày sinh không hợp lệ</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="lopHoc">Lớp Học *</label>
+                            <input type="text" id="lopHoc" placeholder="VD: D23CQCN01-B" required>
+                            <span class="error-message" id="lopHocError">Lớp học không được để trống</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="diemGPA">Điểm GPA *</label>
+                            <input type="number" id="diemGPA" step="0.01" min="0" max="4" placeholder="VD: 3.50" required>
+                            <span class="error-message" id="diemGPAError">GPA phải từ 0.00 đến 4.00</span>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button type="button" class="btn-secondary" id="btnCancel" style="display: none;">Hủy</button>
+                        <button type="submit" class="btn-primary" id="btnSubmit">Thêm Sinh Viên</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="table-section">
+                <h2>Danh Sách Sinh Viên</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>Mã SV</th>
+                                <th>Họ và Tên</th>
+                                <th>Ngày Sinh</th>
+                                <th>Lớp Học</th>
+                                <th>GPA</th>
+                                <th>Thao Tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody">
+                            <tr>
+                                <td colspan="7" class="empty-state">
+                                    <p style="font-size: 1.2em;">Chưa có sinh viên nào</p>
+                                    <p>Vui lòng thêm sinh viên mới bằng form bên trên</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
